@@ -98,6 +98,14 @@ li.nav:hover > ul {
 }
 /* end nav */
 
+/* in page nav to current section */
+
+.pageInfo {
+    margin-top: -1rem; 
+    margin-left: 1rem; 
+    padding: 0;
+}
+
 /* ======================= links =====================*/
 a {
     font-weight: bold;
@@ -189,7 +197,11 @@ div.listTitle {
     margin: 0 3%;
     background-color: white;
     padding: 2% 8%;
-    
+}
+div.search {
+    margin: 0 3%;
+    background-color: white;
+    padding: 2% 8%;
 }
 div.lists {
     clear: both;

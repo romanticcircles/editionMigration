@@ -25,6 +25,8 @@
 	<xsl:param name="css">../../css/southey.css</xsl:param>
 	<xsl:key name="personLookup" match="person" use="@xml:id"/>
 	<xsl:key name="placeLookup" match="place" use="@xml:id"/>
+	<xsl:key name="partLookup" match="item" use="@code"/>
+	<xsl:variable name="partNamesDoc" as="document-node()" select="doc('parts.xml')"/>
 
 	<xsl:template match="/">
 		<xsl:apply-templates/>
@@ -60,7 +62,7 @@
 		</xsl:variable>
 		<xsl:result-document href="../../HTML/{$ptPath}/{$docID}.html">
 			<xsl:text disable-output-escaping="yes">&lt;!DOCTYPE html&gt;</xsl:text>
-			<html xml:lang="en" lang="en" id="idno"
+			<html xml:lang="en" lang="en" id="{$docID}"
 				prefix="og: http://ogp.me/ns# dcterms: http://purl.org/dc/terms/ dc: http://purl.org/dc/elements/1.1/">
 				<xsl:comment>This HTML 5 page is generated from a TEI Master; do not edit.</xsl:comment>
 				<xsl:apply-templates/>
@@ -153,9 +155,9 @@
 							</xsl:otherwise>
 						</xsl:choose>
 					</xsl:for-each>
-			<meta name="DC.Title" content="{$headTitle}"/>
-			<meta name="DC.Type" content="Text"/>
-			<meta name="DC.Format" content="text/html"/>
+			<meta name="DC.title" content="{$headTitle}"/>
+			<meta name="DC.type" content="Text"/>
+			<meta name="DC.format" content="text/html"/>
 			<meta property="og:title" content="{$headTitle}"/>
 			<meta property="og:type" content="website"/>
 			<meta property="og:url"
@@ -166,19 +168,19 @@
 			<meta property="og:description" content="Letters written by Robert Southey (1774-1843)"/>
 			<meta property="og:site_name" content="The Collected Letters of Roberty Southey"/>
 			<meta property="rc:id" content="{$docID}"/>
-			<meta property="dc.contributor" content="Lynda Pratt"/>
-			<meta property="dc.contributor" content="Laura Mandell"/>
+			<meta property="dc:contributor" content="Lynda Pratt"/>
+			<meta property="dc:contributor" content="Laura Mandell"/>
 			<meta property="dc:date" content="{$letDate}"/>
-			<meta property="dcterms.available">
+			<meta property="dcterms:available">
 				<xsl:attribute name="content">
 					<xsl:value-of select="tei:fileDesc/tei:editionStmt/tei:edition/tei:date"/>
 				</xsl:attribute>
 			</meta>
-			<meta property="dc.publisher" content="Romantic Circles"/>
-			<meta property="dc.source" content="https://cha.artsci.tamu.edu/SoutheyLetters"/>
-			<meta property="dc.type" content="Text"/>
-			<meta property="dc.format" content="text/html"/>
-			<meta property="dc.identifier"
+			<meta property="dc:publisher" content="Romantic Circles"/>
+			<meta property="dc:source" content="https://cha.artsci.tamu.edu/SoutheyLetters"/>
+			<meta property="dc:type" content="Text"/>
+			<meta property="dc:format" content="text/html"/>
+			<meta property="dc:identifier"
 				content="https://cha.artsci.tamu.edu/SoutheyLetters/HTML/{$ptPath}/{$docID}.html"/>
 			<meta name="docTitle" class="staticSearch_docTitle">
 				<xsl:attribute name="content"
@@ -276,6 +278,12 @@
 	</xsl:template>
 
 	<xsl:template match="tei:text">
+		<xsl:variable name="edNbr">
+			<xsl:value-of
+				select="ancestor-or-self::tei:TEI/tei:teiHeader/tei:fileDesc/tei:editionStmt/tei:edition/@n"
+			/>
+		</xsl:variable>
+		<xsl:variable name="letNbr" select="concat($edNbr, '.', tei:body/tei:div[@type='letter']/@n)"/>
 		<body>
 			<nav id="top">
 				<p class="navTitle"><a href="../../index.html">The Collected Letters of Robert
@@ -377,6 +385,15 @@
 				</ul>
 			</nav>
 			<main>
+				<xsl:if test="tei:body/tei:div/@type='letter'">
+					<p class="pageInfo">
+						<a href="index.html">
+							<xsl:value-of select="key('partLookup', $edNbr, $partNamesDoc)"/>
+						</a>
+						/
+						<a href="index.html#{$letNbr}">Item in Letter List</a>
+					</p>
+				</xsl:if>
 				<xsl:apply-templates select="tei:body"/>
 				<xsl:if test="//tei:note">
 					<div class="notes">

@@ -1,0 +1,28 @@
+Revise Southey metadata:
+
+paratextuals (example from genintro.html)
+
+<meta property="dc:date" content="2009-03-15" />
+<meta name="dcterms.issued" content="2009-03-15" /> <!-- date of original publication -->
+<meta property="dcterms.available" content="2026-09-15" /> <!-- current publication date -->
+
+
+Date Written needs to be "Date Created" for sitewide search -- maybe two tags, one for the local search engine and one for the RCs search engine?
+
+<pre><code>&lt;meta name="docTitle" class="staticSearch_docTitle"
+      content="125. Robert Southey to Thomas Southey, 21 March 1795" /&gt;
+&lt;meta name="docAuthor" class="staticSearch_docAuthor" content="Robert Southey" /&gt;
+&lt;meta name="Section" class="staticSearch_desc" content="Editions" /&gt;
+&lt;meta name="Editions" class="staticSearch_desc" content="The Collected Letters of Robert Southey" /&gt;
+&lt;meta name="Kind of Document" class="staticSearch_desc" content="letter"/&gt;
+&lt;meta name="Author" class="staticSearch_feat" content="Robert Southey" /&gt;
+&lt;meta name="Date of Creation" class="staticSearch_date" content="1795-03-21" /&gt;
+
+Comment: The following staticSearch meta tags will ONLY be used by the local Southey search engine, not the search engine for Romantic Circles. 
+            If you can't ignore them when building the site search, we will have to comment them out. Or can we set them to "data-rc-search='false'"? 
+            There will be items like this in the other editions and sections (except for Praxis) that will be used to generate local search engines but not utilized 
+            for the main RC search engine.
+            
+&lt;meta name="Correspondent" class="staticSearch_feat" content="Southey, Thomas" /&gt; 
+&lt;meta name="People Mentioned" class="staticSearch_feat"
+      content="Coleridge, Samuel Taylor" /&gt;</code></pre>
