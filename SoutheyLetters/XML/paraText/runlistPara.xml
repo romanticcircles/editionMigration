@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Run with toWebSouthey.xsl -->
+
 <list>
     <item code="about.xml"/>
     <item code="appendix1.xml"/>
@@ -11,3 +13,5 @@
     <!--<item code="people.xml"/> Run with toWebPeople.xsl
     <item code="places.xml"/> Run with toWebPlaces -->
 </list>
+
+<!-- toWebMentioned.xsl is run on INall.xml; see GettingLetterLinksByPerson.txt in the generateLists folder -->

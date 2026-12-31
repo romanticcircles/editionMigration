@@ -3,20 +3,7 @@
     xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:tei="http://www.tei-c.org/ns/1.0"
     xmlns:xs="http://www.w3.org/2001/XMLSchema" exclude-result-prefixes="xs tei" version="3.0">
 
-    <!--  =======================================================
-		revision history
-	00-began with fork from /xslt/masters/HTMLtransform.xsl
-	01-filled master with needed code
-	02-revised plays, simplified by eliminating TOC
-	03-created for CritArchive 
-	04-changes 09/20/2021
-	05-new, combining LL, LM, and SN, as of 8/24/22
-	06-revised for P4H Fall 2022, as of 11/18/22
-	07-revised for Southey 07/2026
-	-->
-
-    <!-- =======================================================
-		running documents -->
+    <!--  for running places.xml -->
 
     <xsl:output method="xhtml" encoding="UTF-8" omit-xml-declaration="yes" indent="yes"/>
     <xsl:strip-space elements="*"/>

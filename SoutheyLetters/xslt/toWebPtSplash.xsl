@@ -5,6 +5,8 @@
     
     <xsl:output method="xhtml" encoding="UTF-8" omit-xml-declaration="yes" indent="yes"/>
     <xsl:strip-space elements="*"/>
+    
+    <!--run this xslt on each letterlist for each part -->
 
     <xsl:variable name="docId"
         select="tei:TEI/tei:teiHeader/tei:fileDesc/tei:publicationStmt/tei:idno"/>
@@ -16,7 +18,7 @@
     <xsl:template match="tei:TEI">
         <xsl:text disable-output-escaping="yes">&lt;!DOCTYPE html&gt;</xsl:text>
         <html xml:lang="en" lang="en" id="{$docId}"
-            prefix="og: http://ogp.me/ns# dcterms: http://purl.org/dc/terms/ dc: http://purl.org/dc/elements/1.1/">
+            prefix="og: http://ogp.me/ns# dcterms: http://purl.org/dc/terms/ dc: http://purl.org/dc/elements/1.1/ cha: https://cha.artsci.tamu.edu/#ns">
             <xsl:apply-templates/>
         </html>
     </xsl:template>
@@ -35,16 +37,26 @@
         <xsl:variable name="itemDate">
             <xsl:value-of select="ancestor-or-self::tei:TEI/tei:text/tei:body/tei:div/tei:p[1]"/>
         </xsl:variable>
+        <xsl:variable name="editorLastFirst">
+            <xsl:value-of select="concat(normalize-space(substring-after(tei:fileDesc/tei:titleStmt/tei:editor, ' ')), ', ', normalize-space(substring-before(tei:fileDesc/tei:titleStmt/tei:editor, ' ')))"/>
+        </xsl:variable>
         <head>
             <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
             <title>
                 <xsl:value-of select="$metaTitle"/>
             </title>
+            <meta name="cha.corpus" content="Romantic Circles"/>
+            <meta name="cha:id" content="{$docId}"/>
             <meta name="viewport" content="width=device-width, initial-scale=1"/>
             <meta name="author" content="Robert Southey"/>
-            <meta name="DC.Title" content="{$metaTitle}"/>
-            <meta name="DC.Type" content="Text"/>
-            <meta name="DC.Format" content="text/html"/>
+            <meta name="DC.creator" content="Robert Southey"/>
+            <xsl:for-each select="tei:fileDesc/tei:titleStmt/tei:editor">
+                <meta name="author" content="{.}"/>
+                <meta name="DC.creator" content="{.}"/>
+            </xsl:for-each>
+            <meta name="DC.title" content="{$metaTitle}"/>
+            <meta name="DCTERMS.type" content="Text"/>
+            <meta name="DCTERMS.format" content="text/html"/>
             <meta property="og:title" content="{$metaTitle}"/>
             <meta property="og:type" content="website"/>
             <meta property="og:url"
@@ -53,16 +65,34 @@
                 content="https://cha.artsci.tamu.edu/SoutheyLetters/images/RClogo.png"/>
             <meta property="og:description" content="Letters written by Robert Southey (1774-1843)"/>
             <meta property="og:site_name" content="The Collected Letters of Roberty Southey"/>
-            <meta property="rc:id" content="{$docId}"/>
-            <meta property="dc.contributor" content="Lynda Pratt"/>
-            <meta property="dc.contributor" content="Laura Mandell"/>
-            <meta property="dc:date" content="{$itemDate}"/>
-            <meta property="dcterms.available" content="2026-09-15"/>
-            <meta property="dc.publisher" content="Romantic Circles"/>
-            <meta property="dc.source" content="https://cha.artsci.tamu.edu/SoutheyLetters"/>
-            <meta property="dc.type" content="Text"/>
-            <meta property="dc.format" content="text/html"/>
-            <meta property="dc.identifier" content="https://cha.artsci.tamu.edu/SoutheyLetters/HTML/Part_{$ptNbr}/index.html" />
+            <xsl:for-each select="tei:fileDesc/tei:titleStmt/tei:editor">
+            <meta name="DCTERMS.contributor" content="{.}"/>
+            </xsl:for-each>
+            <meta name="DCTERMS.contributor">
+                <xsl:attribute name="content">
+                    <xsl:value-of select="tei:fileDesc/tei:titleStmt/tei:respStmt/tei:resp[. = 'TEI Encoding']/following-sibling::tei:name"/>
+                </xsl:attribute>
+            </meta>
+            <meta name="DCTERMS.contributor">
+                <xsl:attribute name="content">
+                    <xsl:value-of select="tei:fileDesc/tei:titleStmt/tei:respStmt/tei:resp[. = 'Technical Editor']/following-sibling::tei:name"/>
+                </xsl:attribute>
+            </meta>
+            <meta name="DCTERMS:date" content="{$itemDate}"/>
+            <meta name="DCTERMS.available" content="2027-01"/>
+            <!-- Change the available date for future runs:
+					<xsl:attribute name="content">
+					<xsl:value-of select="tei:fileDesc/tei:editionStmt/tei:edition/tei:date"/>
+				</xsl:attribute>
+			</meta> -->
+            <meta name="DCTERMS.publisher" content="Romantic Circles"/>
+            <meta name="DCTERMS.source" content="https://cha.artsci.tamu.edu/SoutheyLetters"/>
+            <meta name="DCTERMS.identifier" content="https://cha.artsci.tamu.edu/SoutheyLetters/HTML/Part_{$ptNbr}/index.html" />
+            <meta name="citation_title" content="{$metaTitle}" />
+            <meta name="citation_author" content="Southey, Robert" />
+            <xsl:for-each select="tei:fileDesc/tei:titleStmt/tei:editor">
+                <meta name="citation_author" content="{$editorLastFirst}" />
+            </xsl:for-each>
             <link rel="stylesheet" href="../../css/southey.css"/>
             <link rel="icon" type="image/svg" href="../../images/favicon.ico"/>
             <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -91,8 +121,8 @@
         </xsl:variable>
         <body>
             <nav id="top">
-                <p class="navTitle"><a href="../../index.html">The Collected Letters of Robert
-                        Southey</a><br/>Gen. Ed. Lynda Pratt</p>
+                <p class="navTitle"><a href="../../index.html" class="siteTitle">The Collected Letters of Robert
+                        Southey</a><br />General Editors Lynda Pratt, Tim Fulford, Ian Packer</p>
                 <p class="homePlink">
                     <a href="../../index.html">
                         <img src="../../images/GretaHall3.png" alt="Greta Hall home button"
@@ -100,8 +130,8 @@
                     </a>
                 </p>
                 <ul class="nav">
-                    <li class="nav">
-                        <span class="drop">Parts</span>
+                    <li class="nav"><a href="../../index.html">Home</a></li>
+                    <li class="nav"><span class="drop">Parts</span>
                         <ul class="dropdown">
                             <li>
                                 <a href="../../index.html">All</a>
@@ -228,49 +258,21 @@
                             </xsl:choose>
                         </ul>
                     </li>
-                    <li class="nav">
-                        <span class="drop">People</span>
-                        <ul class="dropdown">
-                            <li>
-                                <a href="../paratext/people.html">All</a>
-                            </li>
-                            <li>
-                                <a href="../paratext/corresp.html">Correspondents</a>
-                            </li>
-                            <li>
-                                <a href="../paratext/mentioned.html">People mentioned</a>
-                            </li>
-                        </ul>
+                    <li class="nav"><span class="drop">People</span><ul class="dropdown">
+                            <li><a href="../paratext/people.html">All</a></li>
+                            <li><a href="../paratext/corresp.html">Correspondents</a></li>
+                            <li><a href="../paratext/mentioned.html">People mentioned</a></li>
+                    </ul>
                     </li>
-                    <li class="nav">
-                        <a href="../paratext/places.html">Places</a>
+                    <li class="nav"><span class="drop">More Info</span><ul class="dropdown">
+                            <li><a href="../paratext/places.html">Places</a></li>
+                            <li><a href="../paratext/chrono.html">Chronology</a></li>
+                            <li><a href="../paratext/introductions.html">Introductions</a></li>
+                            <li><a href="../paratext/appendices.html">Appendices</a></li>
+                            <li><a href="../paratext/networks.html">Networks</a></li>
+                    </ul>
                     </li>
-                    <li class="nav">
-                        <a href="../paratext/chrono.html">Chronology</a>
-                    </li>
-                    <li class="nav">
-                        <span class="drop">Appendices</span>
-                        <ul class="dropdown">
-                            <li>
-                                <a href="../paratext/appendices.html">All</a>
-                            </li>
-                            <li>
-                                <a href="../paratext/appendix1.html">Appendix 1</a>
-                            </li>
-                            <li>
-                                <a href="../paratext/appendix2.html">Appendix 2</a>
-                            </li>
-                            <li>
-                                <a href="../paratext/appendix3.html">Appendix 2</a>
-                            </li>
-                            <li>
-                                <a href="../paratext/appendix4.html">Appendix 2</a>
-                            </li>
-                        </ul>
-                    </li>
-                    <li class="nav">
-                        <a href="../search.html">Search</a>
-                    </li>
+                    <li class="nav"><a href="../search.html">Search</a></li>
                 </ul>
             </nav>
             <main>
