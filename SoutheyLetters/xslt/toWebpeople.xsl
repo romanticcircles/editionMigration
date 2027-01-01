@@ -82,12 +82,14 @@
     </xsl:template>
 
     <xsl:template match="tei:TEI">
+        <xsl:result-document href="../../HTML/paratext/people.html">
             <xsl:text disable-output-escaping="yes">&lt;!DOCTYPE html&gt;</xsl:text>
             <html xml:lang="en" lang="en" id="idno"
                 prefix="og: http://ogp.me/ns# dcterms: http://purl.org/dc/terms/ dc: http://purl.org/dc/elements/1.1/ cha: https://cha.artsci.tamu.edu/#ns">
                 <xsl:comment>This HTML 5 page is generated from a TEI Master; do not edit.</xsl:comment>
                 <xsl:apply-templates/>
             </html>
+        </xsl:result-document>
     </xsl:template>
 
     <xsl:template match="tei:teiHeader">
