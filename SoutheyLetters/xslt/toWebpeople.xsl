@@ -84,21 +84,25 @@
     <xsl:template match="tei:TEI">
             <xsl:text disable-output-escaping="yes">&lt;!DOCTYPE html&gt;</xsl:text>
             <html xml:lang="en" lang="en" id="idno"
-                prefix="og: http://ogp.me/ns# dcterms: http://purl.org/dc/terms/ dc: http://purl.org/dc/elements/1.1/">
+                prefix="og: http://ogp.me/ns# dcterms: http://purl.org/dc/terms/ dc: http://purl.org/dc/elements/1.1/ cha: https://cha.artsci.tamu.edu/#ns">
                 <xsl:comment>This HTML 5 page is generated from a TEI Master; do not edit.</xsl:comment>
                 <xsl:apply-templates/>
             </html>
     </xsl:template>
 
     <xsl:template match="tei:teiHeader">
+        <xsl:variable name="placeIDs"
+            select="distinct-values(tei:text//tei:ref/substring-after(@target, 'places.html#'))"/>
         <head>
             <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
             <title>Biographies, Southey Letters</title>
             <meta name="viewport" content="width=device-width, initial-scale=1"/>
+            <meta name="cha.corpus" content="Romantic Circles" />
             <meta name="author" content="Lynda Pratt"/>
-            <meta name="DC.Title" content="Biographies, Southey Letters"/>
-            <meta name="DC.Type" content="Text"/>
-            <meta name="DC.Format" content="text/html"/>
+            <meta name="dc.creator" content="Lynda Pratt" />
+            <meta name="dc.title" content="Biographies, Southey Letters"/>
+            <meta name="dcterms.type" content="Text"/>
+            <meta name="dcterms.format" content="text/html"/>
             <meta property="og:title" content="Biographies, Southey Letters"/>
             <meta property="og:type" content="website"/>
             <meta property="og:url"
@@ -107,24 +111,36 @@
                 content="https://cha.artsci.tamu.edu/SoutheyLetters/images/RClogo.png"/>
             <meta property="og:description" content="Letters written by Robert Southey (1774-1843)"/>
             <meta property="og:site_name" content="The Collected Letters of Roberty Southey"/>
-            <meta property="rc:id" content="people"/>
-            <meta property="dc.contributor" content="Lynda Pratt"/>
-            <meta property="dc.contributor" content="Laura Mandell"/>
-            <meta property="dc:date" content="2009 to present"/>
-            <meta property="dcterms.available">
-                <xsl:attribute name="content">
-                    <xsl:value-of select="tei:fileDesc/tei:editionStmt/tei:edition/tei:date"/>
-                </xsl:attribute>
-            </meta>
-            <meta property="dc.publisher" content="Romantic Circles"/>
-            <meta property="dc.source" content="https://cha.artsci.tamu.edu/SoutheyLetters"/>
-            <meta property="dc.type" content="Text"/>
-            <meta property="dc.format" content="text/html"/>
-            <meta property="dc.identifier" content="https://cha.artsci.tamu.edu/SoutheyLetters/HTML/paratext/people.html" />
-            <meta name="docTitle" class="staticSearch_docTitle" content="Biorgraphies" />
-            <meta name="docAuthor" class="staticSearch_docAuthor" content="Lynda Pratt" />
-            <meta name="Date Written" class="staticSearch_date" content="2009" />
-            <meta name="docSortKey" class="staticSearch_docSortKey" content="people" />
+            <meta name="dcterms.contributor" content="Lynda Pratt"/>
+            <meta name="dcterms.contributor" content="Laura Mandell"/>
+            <meta name="dcterms.contributor" content="Averill Buchanan"/>
+            <meta name="dcterms:date" content="2009/open"/>
+            <!-- change available with future runs -->
+            <meta name="dcterms.available" content="2027-01" />
+            <meta name="dcterms.publisher" content="Romantic Circles"/>
+            <meta name="dcterms.source" content="https://cha.artsci.tamu.edu/SoutheyLetters"/>
+            <meta name="dcterms.identifier" content="https://cha.artsci.tamu.edu/SoutheyLetters/HTML/paratext/people.html" />
+            <meta name="citation_title" content="Biographies, Southey Letters" />
+            <meta name="citation_date" content="2009" />
+            <meta name="citation_author" content="Pratt, Lynda" />
+            <meta name="citation_publisher" content="Romantic Circles" />
+            <meta name="Section" class="staticSearch_desc" content="Editions" data-rc-search="true" data-southey-search="false" />
+            <meta name="Edition" class="staticSearch_desc" content="The Collected Letters of Robert Southey" data-rc-search="true" data-southey-search="false" />
+            <meta name="Kind of Document" class="staticSearch_Desc" content="biographies" data-rc-search="true" data-southey-search="false" />
+            <meta name="docTitle" class="staticSearch_docTitle" content="Biorgraphies" data-rc-search="true" />
+            <meta name="docAuthor" class="staticSearch_docAuthor" content="Lynda Pratt" data-rc-search="true" />
+            <meta name="Date Created" class="staticSearch_date" content="2009" data-rc-search="true" />
+            <xsl:for-each select="$placeIDs">
+                <xsl:variable name="currentID" select="."/>
+                <xsl:for-each select="document('place_names.xml')">
+                    <meta name="Places" class="staticSearch_feat" data-rc-search="false">
+                        <xsl:attribute name="content">
+                            <xsl:value-of select="key('placeLookup', $currentID)"/>
+                        </xsl:attribute>
+                    </meta>
+                </xsl:for-each>
+            </xsl:for-each>
+            <meta name="docSortKey" class="staticSearch_docSortKey" content="people" data-rc-search="false"/>
             <meta name="viaf" content="http://viaf.org/viaf/61576896" />
             <meta name="viaf" content="http://viaf.org/viaf/118520952" />
             <meta name="viaf" content="http://viaf.org/viaf/250654121" />
@@ -147,103 +163,43 @@
     <xsl:template match="tei:text">
         <body>
             <nav id="top">
-                <p class="navTitle"><a href="../../index.html">The Collected Letters of Robert
-                        Southey</a><br/>Gen. Ed. Lynda Pratt</p>
-                <p class="homePlink">
-                    <a href="../../index.html">
-                        <img src="../../images/GretaHall3.png" alt="Greta Hall home button"
-                            class="homeButton"/>
-                    </a>
-                </p>
-                <ul class="nav">
-                    <li class="nav">
-                        <span class="drop">Parts</span>
-                        <ul class="dropdown">
-                            <li>
-                                <a href="../../index.html">All</a>
-                            </li>
-                            <li>
-                                <a href="../Part_One/index.html">One (1791-1797)</a>
-                            </li>
-                            <li>
-                                <a href="../Part_Two/index.html">Two (1798-1803)</a>
-                            </li>
-                            <li>
-                                <a href="../Part_Three/index.html">Three (1804-1809)</a>
-                            </li>
-                            <li>
-                                <a href="../Part_Four/index.html">Four (1810-1815)</a>
-                            </li>
-                            <li>
-                                <a href="../Part_Five/index.html">Five (1816-1818)</a>
-                            </li>
-                            <li>
-                                <a href="../Part_Six/index.html">Six (1819-1821)</a>
-                            </li>
-                            <li>
-                                <a href="../Part_Seven/index.html">Seven (1822-1824)</a>
-                            </li>
-                            <li>
-                                <a href="../Part_Eight/index.html">Eight (1825-1827)</a>
-                            </li>
-                            <li>
-                                <a href="../Part_Nine/index.html">Nine (1828-1830)</a>
-                            </li>
-                            <li>
-                                <a href="../Part_Ten/index.html">Ten (1831-1833)</a>
-                            </li>
-                            <li>
-                                <a href="../Part_Eleven/index.html">Eleven (1834-1836)</a>
-                            </li>
-                            <li>
-                                <a href="../Part_Twelve/index.html">Twelve (1837-1839)</a>
-                            </li>
-                        </ul>
-                    </li>
-                    <li class="nav">
-                        <span class="drop">People</span>
-                        <ul class="dropdown">
-                            <li>
-                                <span class="here">All</span>
-                            </li>
-                            <li>
-                                <a href="corresp.html">Correspondents</a>
-                            </li>
-                            <li>
-                                <a href="mentioned.html">People mentioned</a>
-                            </li>
-                        </ul>
-                    </li>
-                    <li class="nav">
-                        <a href="places.html">Places</a>
-                    </li>
-                    <li class="nav">
-                        <a href="chrono.html">Chronology</a>
-                    </li>
-                    <li class="nav">
-                        <span class="drop">Appendices</span>
-                        <ul class="dropdown">
-                            <li>
-                                <a href="appendices.html">All</a>
-                            </li>
-                            <li>
-                                <a href="appendix1.html">Appendix 1</a>
-                            </li>
-                            <li>
-                                <a href="appendix2.html">Appendix 2</a>
-                            </li>
-                            <li>
-                                <a href="appendix3.html">Appendix 3</a>
-                            </li>
-                            <li>
-                                <a href="appendix4.html">Appendix 4</a>
-                            </li>
-                        </ul>
-                    </li>
-                    <li class="nav">
-                        <a href="../search.html">Search</a>
-                    </li>
+            <p class="navTitle"><a href="../../index.html" class="siteTitle">The Collected Letters of Robert
+                    Southey</a><br />General Editors Lynda Pratt, Tim Fulford, Ian Packer</p>
+            <p class="homePlink"><a href="../../index.html"><img src="../../images/GretaHall3.png" alt="Greta Hall home button" class="homeButton" /></a></p>
+            <ul class="nav">
+                <li class="nav"><a href="../../index.html">Home</a></li>
+                <li class="nav"><span class="drop">Parts</span><ul class="dropdown">
+                        <li><a href="../../index.html">All</a></li>
+                        <li><a href="../Part_One/index.html">One (1791-1797)</a></li>
+                        <li><a href="../Part_Two/index.html">Two (1798-1803)</a></li>
+                        <li><a href="../Part_Three/index.html">Three (1804-1809)</a></li>
+                        <li><a href="../Part_Four/index.html">Four (1810-1815)</a></li>
+                        <li><a href="../Part_Five/index.html">Five (1816-1818)</a></li>
+                        <li><a href="../Part_Six/index.html">Six (1819-1821)</a></li>
+                        <li><a href="../Part_Seven/index.html">Seven (1822-1824)</a></li>
+                        <li><a href="../Part_Eight/index.html">Eight (1825-1827)</a></li>
+                        <li><a href="../Part_Nine/index.html">Nine (1828-1830)</a></li>
+                        <li><a href="../Part_Ten/index.html">Ten (1831-1833)</a></li>
+                        <li><a href="../Part_Eleven/index.html">Eleven (1834-1836)</a></li>
+                        <li><a href="../Part_Twelve/index.html">Twelve (1837-1839)</a></li>
                 </ul>
+                </li>
+                <li class="nav"><span class="drop">People</span><ul class="dropdown">
+                        <li><span class="here">All</span></li>
+                        <li><a href="../paratext/corresp.html">Correspondents</a></li>
+                        <li><a href="../paratext/mentioned.html">People mentioned</a></li>
+                </ul>
+                </li>
+                <li class="nav"><span class="drop">More Info</span><ul class="dropdown">
+                        <li><a href="../paratext/places.html">Places</a></li>
+                        <li><a href="../paratext/chrono.html">Chronology</a></li>
+                        <li><a href="../paratext/introductions.html">Introductions</a></li>
+                        <li><a href="../paratext/appendices.html">Appendices</a></li>
+                        <li><a href="../paratext/networks.html">Networks</a></li>
+                </ul>
+                </li>
+                <li class="nav"><a href="../search.html">Search</a></li>
+            </ul>
             </nav>
             <main>
                 <xsl:apply-templates select="tei:body/tei:div"/>

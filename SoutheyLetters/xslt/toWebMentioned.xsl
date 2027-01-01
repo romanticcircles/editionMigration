@@ -31,157 +31,105 @@
 
     <xsl:template match="mentions">
         <html xml:lang="en" lang="en" id="idno"
-            prefix="og: http://ogp.me/ns# dcterms: http://purl.org/dc/terms/ dc: http://purl.org/dc/elements/1.1/">
+            prefix="og: http://ogp.me/ns# dcterms: http://purl.org/dc/terms/ dc: http://purl.org/dc/elements/1.1/ cha: https://cha.artsci.tamu.edu/#ns">
             <xsl:comment>This HTML 5 page is generated from a TEI Master; do not edit.</xsl:comment>
             <head>
                 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
                 <title>People Mentioned in The Collected Letters of Robert Southey</title>
                 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-                <meta name="author" content="Lynda Pratt"/>
-                <meta name="DC.Title"
-                    content="People Mentioned in The Collected Letters of Robert Southey"/>
-                <meta name="DC.Type" content="Text"/>
-                <meta name="DC.Format" content="text/html"/>
+                <meta name="cha.corpus" content="Romantic Circles" />
+                <meta name="author" content="Laura Mandell" />
+                <meta name="dc.creator" content="Laura Mandell" />
+                <meta name="dc.title"
+                    content="People Mentioned in The Collected Letters of Robert Southey" />
+                <meta name="dcterms.type" content="Text" />
+                <meta name="dcterms.format" content="text/html" />
                 <meta property="og:title"
-                    content="People Mentioned in The Collected Letters of Robert Southey"/>
-                <meta property="og:type" content="website"/>
+                    content="People Mentioned in The Collected Letters of Robert Southey" />
+                <meta property="og:type" content="website" />
                 <meta property="og:url"
-                    content="https://cha.artsci.tamu.edu/SoutheyLetters/HTML/paratext/mentioned.html"/>
+                    content="https://cha.artsci.tamu.edu/SoutheyLetters/HTML/paratext/mentioned.html" />
                 <meta property="og:image"
-                    content="https://cha.artsci.tamu.edu/SoutheyLetters/images/RClogo.png"/>
+                    content="https://cha.artsci.tamu.edu/SoutheyLetters/images/RClogo.png" />
                 <meta property="og:description"
-                    content="List of Letters written by Robert Southey (1774-1843)"/>
-                <meta property="og:site_name" content="The Collected Letters of Roberty Southey"/>
-                <meta property="rc:id" content="listss"/>
-                <meta property="dc.contributor" content="Lynda Pratt"/>
-                <meta property="dc.contributor" content="Laura Mandell"/>
-                <meta property="dc:date" content="2009 to present"/>
-                <meta property="dcterms.available" content="2026-09-15"/>
-                <meta property="dc.publisher" content="Romantic Circles"/>
-                <meta property="dc.source" content="https://cha.artsci.tamu.edu/SoutheyLetters"/>
-                <meta property="dc.type" content="Text"/>
-                <meta property="dc.format" content="text/html"/>
-                <meta property="dc.identifier"
-                    content="https://cha.artsci.tamu.edu/SoutheyLetters/HMTL/paratext/mentioned.html"/>
-                <meta name="docTitle" class="staticSearch_docTitle" content="Places"/>
-                <meta name="docAuthor" class="staticSearch_docAuthor" content="Lynda Pratt"/>
-                <meta name="Date Written" class="staticSearch_date" content="2009"/>
-                <meta name="docSortKey" class="staticSearch_docSortKey" content="lists"/>
-                <meta name="viaf" content="http://viaf.org/viaf/61576896"/>
-                <meta name="viaf" content="http://viaf.org/viaf/118520952"/>
-                <meta name="viaf" content="http://viaf.org/viaf/250654121"/>
-                <meta name="viaf" content="http://viaf.org/viaf/41749340"/>
-                <meta name="Wikidata" content="https://www.wikidata.org/entity/Q36279"/>
-                <meta name="Wikidata" content="https://www.wikidata.org/entity/Q216838"/>
-                <meta name="Wikidata" content="https://www.wikidata.org/entity/Q5977111"/>
-                <meta name="Wikidata" content="https://www.wikidata.org/entity/Q1277575"/>
-                <link rel="stylesheet" href="../../css/southey.css"/>
-                <link rel="icon" type="image/svg" href="../../images/favicon.ico"/>
-                <link rel="preconnect" href="https://fonts.googleapis.com"/>
-                <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+                    content="List of Letters written by Robert Southey (1774-1843)" />
+                <meta name="og:site_name" content="The Collected Letters of Roberty Southey" />
+                <meta name="dcterms.contributor" content="Lynda Pratt" />
+                <meta name="dcterms.contributor" content="Laura Mandell" />
+                <meta name="dcterms.contributor" content="Averill Buchanan" />
+                <meta name="dcterms.date" content="2009/open" />
+                <!-- change available with future runs -->
+                <meta name="dcterms.available" content="2027-01" />
+                <meta name="dcterms.publisher" content="Romantic Circles"/>
+                <meta name="dcterms.source" content="https://cha.artsci.tamu.edu/SoutheyLetters" />
+                <meta name="dcterms.identifier"
+                    content="https://cha.artsci.tamu.edu/SoutheyLetters/HMTL/paratext/mentioned.html" />
+                <meta name="citation_title" content="People Mentioned, Southey Letters" />
+                <meta name="citation_date" content="2009" />
+                <meta name="citation_author" content="Mandell, Laura" />
+                <meta name="citation_publisher" content="Romantic Circles" />
+                <meta name="Section" class="staticSearch_desc" content="Editions" data-rc-search="true" data-southey-search="false" />
+                <meta name="Edition" class="staticSearch_desc" content="The Collected Letters of Robert Southey" data-rc-search="true" data-southey-search="false" />
+                <meta name="Kind of Document" class="staticSearch_Desc" content="list" data-rc-search="true" data-southey-search="false" />
+                <meta name="docTitle" class="staticSearch_docTitle" content="Places" data-rc-search="true" />
+                <meta name="docAuthor" class="staticSearch_docAuthor" content="Laura Mandell" data-rc-search="true" />
+                <meta name="Date Created" class="staticSearch_date" content="2027-01" data-rc-search="true" />
+                <meta name="docSortKey" class="staticSearch_docSortKey" content="lists" data-rc-search="false" />
+                <meta name="viaf" content="http://viaf.org/viaf/61576896" />
+                <meta name="viaf" content="http://viaf.org/viaf/118520952" />
+                <meta name="viaf" content="http://viaf.org/viaf/250654121" />
+                <meta name="viaf" content="http://viaf.org/viaf/41749340" />
+                <meta name="Wikidata" content="https://www.wikidata.org/entity/Q36279" />
+                <meta name="Wikidata" content="https://www.wikidata.org/entity/Q216838" />
+                <meta name="Wikidata" content="https://www.wikidata.org/entity/Q5977111" />
+                <meta name="Wikidata" content="https://www.wikidata.org/entity/Q1277575" />
+                <link rel="stylesheet" href="../../css/southey.css" />
+                <link rel="icon" type="image/svg" href="../../images/favicon.ico" />
+                <link rel="preconnect" href="https://fonts.googleapis.com" />
+                <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
                 <link
                     href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&amp;family=Pinyon+Script&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap"
-                    rel="stylesheet"/>
+                    rel="stylesheet" />
                 <script src="../../js/alphaAndToggle.js" defer="defer"></script>
             </head>
             <body>
                 <nav id="top">
-                    <p class="navTitle"><a href="../../index.html">The Collected Letters of Robert
-                            Southey</a><br/>Gen. Ed. Lynda Pratt</p>
-                    <p class="homePlink">
-                        <a href="../../index.html">
-                            <img src="../../images/GretaHall3.png" alt="Greta Hall home button"
-                                class="homeButton"/>
-                        </a>
-                    </p>
+                    <p class="navTitle"><a href="../../index.html" class="siteTitle">The Collected Letters of Robert
+                            Southey</a><br />General Editors Lynda Pratt, Tim Fulford, Ian Packer</p>
+                    <p class="homePlink"><a href="../../index.html"><img src="../../images/GretaHall3.png" alt="Greta Hall home button" class="homeButton" /></a></p>
                     <ul class="nav">
-                        <li class="nav">
-                            <span class="drop">Parts</span>
-                            <ul class="dropdown">
-                                <li>
-                                    <a href="../../index.html">All</a>
-                                </li>
-                                <li>
-                                    <a href="../Part_One/index.html">One (1791-1797)</a>
-                                </li>
-                                <li>
-                                    <a href="../Part_Two/index.html">Two (1798-1803)</a>
-                                </li>
-                                <li>
-                                    <a href="../Part_Three/index.html">Three (1804-1809)</a>
-                                </li>
-                                <li>
-                                    <a href="../Part_Four/index.html">Four (1810-1815)</a>
-                                </li>
-                                <li>
-                                    <a href="../Part_Five/index.html">Five (1816-1818)</a>
-                                </li>
-                                <li>
-                                    <a href="../Part_Six/index.html">Six (1819-1821)</a>
-                                </li>
-                                <li>
-                                    <a href="../Part_Seven/index.html">Seven (1822-1824)</a>
-                                </li>
-                                <li>
-                                    <a href="../Part_Eight/index.html">Eight (1825-1827)</a>
-                                </li>
-                                <li>
-                                    <a href="../Part_Nine/index.html">Nine (1828-1830)</a>
-                                </li>
-                                <li>
-                                    <a href="../Part_Ten/index.html">Ten (1831-1833)</a>
-                                </li>
-                                <li>
-                                    <a href="../Part_Eleven/index.html">Eleven (1834-1836)</a>
-                                </li>
-                                <li>
-                                    <a href="../Part_Twelve/index.html">Twelve (1837-1839)</a>
-                                </li>
-                            </ul>
+                        <li class="nav"><a href="../../index.html">Home</a></li>
+                        <li class="nav"><span class="drop">Parts</span><ul class="dropdown">
+                                <li><a href="../../index.html">All</a></li>
+                                <li><a href="../Part_One/index.html">One (1791-1797)</a></li>
+                                <li><a href="../Part_Two/index.html">Two (1798-1803)</a></li>
+                                <li><a href="../Part_Three/index.html">Three (1804-1809)</a></li>
+                                <li><a href="../Part_Four/index.html">Four (1810-1815)</a></li>
+                                <li><a href="../Part_Five/index.html">Five (1816-1818)</a></li>
+                                <li><a href="../Part_Six/index.html">Six (1819-1821)</a></li>
+                                <li><a href="../Part_Seven/index.html">Seven (1822-1824)</a></li>
+                                <li><a href="../Part_Eight/index.html">Eight (1825-1827)</a></li>
+                                <li><a href="../Part_Nine/index.html">Nine (1828-1830)</a></li>
+                                <li><a href="../Part_Ten/index.html">Ten (1831-1833)</a></li>
+                                <li><a href="../Part_Eleven/index.html">Eleven (1834-1836)</a></li>
+                                <li><a href="../Part_Twelve/index.html">Twelve (1837-1839)</a></li>
+                        </ul>
                         </li>
-                        <li class="nav">
-                            <span class="drop">People</span>
-                            <ul class="dropdown">
-                                <li>
-                                    <a href="people.html">All</a>
-                                </li>
-                                <li>
-                                    <a href="corresp.html">Correspondents</a>
-                                </li>
-                                <li>
-                                    <span class="here">People mentioned</span>
-                                </li>
-                            </ul>
+                        <li class="nav"><span class="drop">People</span><ul class="dropdown">
+                                <li><a href="../paratext/people.html">All</a></li>
+                                <li><a href="../paratext/corresp.html">Correspondents</a></li>
+                                <li><span class="here">People mentioned</span></li>
+                        </ul>
                         </li>
-                        <li class="nav">
-                            <a href="places.html">Places</a>
+                        <li class="nav"><span class="drop">More Info</span><ul class="dropdown">
+                                <li><a href="../paratext/places.html">Places</a></li>
+                                <li><a href="../paratext/chrono.html">Chronology</a></li>
+                                <li><a href="../paratext/introductions.html">Introductions</a></li>
+                                <li><a href="../paratext/appendices.html">Appendices</a></li>
+                                <li><a href="../paratext/networks.html">Networks</a></li>
+                        </ul>
                         </li>
-                        <li class="nav">
-                            <a href="chrono.html">Chronology</a>
-                        </li>
-                        <li class="nav">
-                            <span class="drop">Appendices</span>
-                            <ul class="dropdown">
-                                <li>
-                                    <a href="appendices.html">All</a>
-                                </li>
-                                <li>
-                                    <a href="appendix1.html">Appendix 1</a>
-                                </li>
-                                <li>
-                                    <a href="appendix2.html">Appendix 2</a>
-                                </li>
-                                <li>
-                                    <a href="appendix3.html">Appendix 3</a>
-                                </li>
-                                <li>
-                                    <a href="appendix4.html">Appendix 4</a>
-                                </li>
-                            </ul>
-                        </li>
-                        <li class="nav">
-                            <a href="../search.html">Search</a>
-                        </li>
+                        <li class="nav"><a href="../search.html">Search</a></li>
                     </ul>
                 </nav>
                 <main>

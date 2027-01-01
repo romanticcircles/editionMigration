@@ -17,25 +17,10 @@
         select="tei:TEI/tei:teiHeader/tei:fileDesc/tei:publicationStmt/tei:idno[@type = 'edition']"/>
 
     <xsl:template match="tei:TEI">
-        <xsl:variable name="getPath">
-            <xsl:value-of select="tei:teiHeader/tei:fileDesc/tei:editionStmt/tei:edition/@n"/>
-        </xsl:variable>
-        <xsl:variable name="ptPath">
-            <xsl:choose>
-                <xsl:when test="$getPath = ''">paratext</xsl:when>
-                <xsl:when test="$getPath = '1'">Part_One</xsl:when>
-                <xsl:when test="$getPath = '2'">Part_Two</xsl:when>
-                <xsl:when test="$getPath = '3'">Part_Three</xsl:when>
-                <xsl:when test="$getPath = '4'">Part_Four</xsl:when>
-                <xsl:when test="$getPath = '5'">Part_Five</xsl:when>
-                <xsl:when test="$getPath = '6'">Part_Six</xsl:when>
-                <xsl:when test="$getPath = '7'">Part_Seven</xsl:when>
-            </xsl:choose>
-        </xsl:variable>
-        <xsl:result-document href="../../HTML/{$ptPath}/{$docID}.html">
+        <xsl:result-document href="../../HTML/paratext/corresp.html">
             <xsl:text disable-output-escaping="yes">&lt;!DOCTYPE html&gt;</xsl:text>
             <html xml:lang="en" lang="en" id="idno"
-                prefix="og: http://ogp.me/ns# dcterms: http://purl.org/dc/terms/ dc: http://purl.org/dc/elements/1.1/">
+                prefix="og: http://ogp.me/ns# dcterms: http://purl.org/dc/terms/ dc: http://purl.org/dc/elements/1.1/ cha: https://cha.artsci.tamu.edu/#ns">
                 <xsl:comment>This HTML 5 page is generated from a TEI Master; do not edit.</xsl:comment>
                 <xsl:apply-templates/>
             </html>
@@ -43,73 +28,29 @@
     </xsl:template>
 
     <xsl:template match="tei:teiHeader">
-        <xsl:variable name="getPath">
-            <xsl:value-of select="tei:fileDesc/tei:editionStmt/tei:edition/@n"/>
-        </xsl:variable>
-        <xsl:variable name="ptPath">
-            <xsl:choose>
-                <xsl:when test="$getPath = ''">paratext</xsl:when>
-                <xsl:when test="$getPath = '1'">Part_One</xsl:when>
-                <xsl:when test="$getPath = '2'">Part_Two</xsl:when>
-                <xsl:when test="$getPath = '3'">Part_Three</xsl:when>
-                <xsl:when test="$getPath = '4'">Part_Four</xsl:when>
-                <xsl:when test="$getPath = '5'">Part_Five</xsl:when>
-                <xsl:when test="$getPath = '6'">Part_Six</xsl:when>
-                <xsl:when test="$getPath = '7'">Part_Seven</xsl:when>
-            </xsl:choose>
-        </xsl:variable>
-        <xsl:variable name="letDate">
-            <xsl:choose>
-                <xsl:when test="//tei:div[@type = 'letter']">
-                    <xsl:choose>
-                        <xsl:when test="//tei:div[@type = 'letter'][1]/tei:head/tei:date/tei:choice">
-                            <xsl:value-of
-                                select="//tei:div[@type = 'letter'][1]/tei:head/tei:date/tei:choice/tei:corr/tei:date/@when"
-                            />
-                        </xsl:when>
-                        <xsl:otherwise>
-                            <xsl:value-of
-                                select="//tei:div[@type = 'letter'][1]/tei:head/tei:date/@when"/>
-                        </xsl:otherwise>
-                    </xsl:choose>
-                </xsl:when>
-                <xsl:otherwise>
-                    <xsl:choose>
-                        <xsl:when
-                            test="tei:fileDesc/tei:publicationStmt/tei:availability/tei:p/tei:date">
-                            <xsl:value-of
-                                select="tei:fileDesc/tei:publicationStmt/tei:availability/tei:p/tei:date/@when"
-                            />
-                        </xsl:when>
-                        <xsl:otherwise>
-                            <xsl:value-of select="tei:fileDesc/tei:editionStmt/tei:edition/tei:date"
-                            />
-                        </xsl:otherwise>
-                    </xsl:choose>
-                </xsl:otherwise>
-            </xsl:choose>
-        </xsl:variable>
         <xsl:variable name="headTitle">
             <xsl:value-of
                 select="normalize-space(concat(tei:fileDesc/tei:titleStmt/tei:title[@level = 'a'], ' ', tei:fileDesc/tei:titleStmt/tei:title[@level = 'm']))"
             />
         </xsl:variable>
-        <xsl:variable name="correspIDs"
-            select="distinct-values(//tei:ref[@type = 'a']/substring-after(@target, 'people.html#'))"/>
-        <xsl:variable name="mentionedIDs"
-            select="distinct-values(//tei:ref[@type = 'm']/substring-after(@target, 'people.html#'))"/>
-        <xsl:variable name="placeIDs"
-            select="distinct-values(tei:text//tei:ref/substring-after(@target, 'places.html#'))"/>
         <head>
             <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
             <title>
                 <xsl:value-of select="$headTitle"/>
             </title>
             <meta name="viewport" content="width=device-width, initial-scale=1"/>
+            <meta name="cha.corpus" content="Romantic Circles" />
             <xsl:for-each select="tei:fileDesc/tei:titleStmt/tei:author">
                 <xsl:choose>
                     <xsl:when test="tei:persName">
                         <meta name="author">
+                            <xsl:attribute name="content">
+                                <xsl:value-of
+                                    select="concat(tei:persName/tei:forename, ' ', tei:persName/tei:surname)"
+                                />
+                            </xsl:attribute>
+                        </meta>
+                        <meta name="dc.creator">
                             <xsl:attribute name="content">
                                 <xsl:value-of
                                     select="concat(tei:persName/tei:forename, ' ', tei:persName/tei:surname)"
@@ -123,44 +64,50 @@
                                 <xsl:value-of select="normalize-space(.)"/>
                             </xsl:attribute>
                         </meta>
+                        <meta name="dc.creator">
+                            <xsl:attribute name="content">
+                                <xsl:value-of select="normalize-space(.)"/>
+                            </xsl:attribute>
+                        </meta>
                     </xsl:otherwise>
                 </xsl:choose>
             </xsl:for-each>
-            <meta name="DC.Title" content="{$headTitle}"/>
-            <meta name="DC.Type" content="Text"/>
-            <meta name="DC.Format" content="text/html"/>
+            <meta name="dc.title" content="{$headTitle}"/>
             <meta property="og:title" content="{$headTitle}"/>
             <meta property="og:type" content="website"/>
             <meta property="og:url"
-                content="https://cha.artsci.tamu.edu/SoutheyLetters/HTML/{$ptPath}/{$docID}.html"/>
+                content="https://cha.artsci.tamu.edu/SoutheyLetters/HTML/paratext/corresp.html"/>
             <!--add path -->
             <meta property="og:image"
                 content="https://cha.artsci.tamu.edu/SoutheyLetters/images/RClogo.png"/>
             <meta property="og:description" content="Letters written by Robert Southey (1774-1843)"/>
             <meta property="og:site_name" content="The Collected Letters of Roberty Southey"/>
-            <meta property="rc:id" content="{$docID}"/>
-            <meta property="dc.contributor" content="Lynda Pratt"/>
-            <meta property="dc.contributor" content="Laura Mandell"/>
-            <meta property="dc:date" content="{$letDate}"/>
-            <meta property="dcterms.available">
-                <xsl:attribute name="content">
-                    <xsl:value-of select="tei:fileDesc/tei:editionStmt/tei:edition/tei:date"/>
-                </xsl:attribute>
-            </meta>
-            <meta property="dc.publisher" content="Romantic Circles"/>
-            <meta property="dc.source" content="https://cha.artsci.tamu.edu/SoutheyLetters"/>
-            <meta property="dc.type" content="Text"/>
-            <meta property="dc.format" content="text/html"/>
-            <meta property="dc.identifier"
-                content="https://cha.artsci.tamu.edu/SoutheyLetters/HTML/{$ptPath}/{$docID}.html"/>
-            <meta name="docTitle" class="staticSearch_docTitle">
+            <meta name="dcterms.contributor" content="Lynda Pratt"/>
+            <meta name="dcterms.contributor" content="Laura Mandell"/>
+            <meta name="dcterms.contributor" content="Averill Buchanan"/>
+            <meta name="dcterms.date" content="2009/open"/>
+            <!-- change available with future runs -->
+            <meta name="dcterms.available" content="2027-01" />
+            <meta name="dcterms.publisher" content="Romantic Circles"/>
+            <meta name="dcterms.source" content="https://cha.artsci.tamu.edu/SoutheyLetters"/>
+            <meta name="dcterms.type" content="Text"/>
+            <meta name="dcterms.format" content="text/html"/>
+            <meta name="dcterms.identifier" content="https://cha.artsci.tamu.edu/SoutheyLetters/HTML/paratext/corresp.html"/>
+            <meta name="citation_title" content="Biographies, Southey Letters" />
+            <meta name="citation_date" content="2009" />
+            <meta name="citation_author" content="Pratt, Lynda" />
+            <meta name="citation_publisher" content="Romantic Circles" />
+            <meta name="Section" class="staticSearch_desc" content="Editions" data-rc-search="true" data-southey-search="false" />
+            <meta name="Edition" class="staticSearch_desc" content="The Collected Letters of Robert Southey" data-rc-search="true" data-southey-search="false" />
+            <meta name="Kind of Document" class="staticSearch_Desc" content="list" data-rc-search="true" data-southey-search="false" />
+            <meta name="docTitle" class="staticSearch_docTitle" data-rc-search="true">
                 <xsl:attribute name="content"
                     select="normalize-space(tei:fileDesc/tei:titleStmt/tei:title[@level = 'a'])"/>
             </meta>
             <xsl:for-each select="tei:fileDesc/tei:titleStmt/tei:author">
                 <xsl:choose>
                     <xsl:when test="tei:persName">
-                        <meta name="docAuthor" class="staticSearch_docAuthor">
+                        <meta name="docAuthor" class="staticSearch_docAuthor" data-rc-search="true">
                             <xsl:attribute name="content">
                                 <xsl:value-of
                                     select="concat(tei:persName/tei:forename, ' ', tei:persName/tei:surname)"
@@ -169,7 +116,7 @@
                         </meta>
                     </xsl:when>
                     <xsl:otherwise>
-                        <meta name="docAuthor" class="staticSearch_docAuthor">
+                        <meta name="docAuthor" class="staticSearch_docAuthor" data-rc-search="true">
                             <xsl:attribute name="content">
                                 <xsl:value-of select="normalize-space(.)"/>
                             </xsl:attribute>
@@ -177,46 +124,13 @@
                     </xsl:otherwise>
                 </xsl:choose>
             </xsl:for-each>
-            <meta name="Date Written" class="staticSearch_date">
-                <xsl:attribute name="content" select="$letDate"/>
-            </meta>
-            <xsl:for-each select="$correspIDs">
-                <xsl:variable name="currentID" select="."/>
-                <xsl:for-each select="document('people_names.xml')">
-                    <meta name="Correspondents" class="staticSearch_feat">
-                        <xsl:attribute name="content">
-                            <xsl:value-of select="key('personLookup', $currentID)"/>
-                        </xsl:attribute>
-                    </meta>
-                </xsl:for-each>
-            </xsl:for-each>
-            <xsl:for-each select="$mentionedIDs">
-                <xsl:variable name="currentID" select="."/>
-                <xsl:for-each select="document('people_names.xml')">
-                    <meta name="People mentioned" class="staticSearch_feat">
-                        <xsl:attribute name="content">
-                            <xsl:value-of select="key('personLookup', $currentID)"/>
-                        </xsl:attribute>
-                    </meta>
-                </xsl:for-each>
-            </xsl:for-each>
-            <xsl:for-each select="$placeIDs">
-                <xsl:variable name="currentID" select="."/>
-                <xsl:for-each select="document('place_names.xml')">
-                    <meta name="Places" class="staticSearch_feat">
-                        <xsl:attribute name="content">
-                            <xsl:value-of select="key('placeLookup', $currentID)"/>
-                        </xsl:attribute>
-                    </meta>
-                </xsl:for-each>
-            </xsl:for-each>
-            <meta name="docSortKey" class="staticSearch_docSortKey"
-                content="{substring-after(substring-after($docID, '.'), '.')}"/>
+            <meta name="Date Created" class="staticSearch_date" content="2009" data-rc-search="true" />
+            <meta name="docSortKey" class="staticSearch_docSortKey" content="list" data-rc-search="false" />
             <xsl:for-each select="tei:profileDesc/tei:textClass/tei:catRef[@scheme = 'VIAF']">
                 <meta name="viaf">
                     <xsl:attribute name="content">
                         <xsl:value-of
-                            select="concat('http://viaf.org/viaf/', substring-after(@target, '#'))"
+                            select="concat('http://viaf.org/viaf/', substring-after(@target, '#viaf_'))"
                         />
                     </xsl:attribute>
                 </meta>
@@ -251,102 +165,42 @@
     <xsl:template match="tei:text">
         <body>
             <nav id="top">
-                <p class="navTitle"><a href="../../index.html">The Collected Letters of Robert
-                        Southey</a><br/>Gen. Ed. Lynda Pratt</p>
-                <p class="homePlink">
-                    <a href="index.html">
-                        <img src="../../images/GretaHall3.png" alt="Greta Hall home button"
-                            class="homeButton"/>
-                    </a>
-                </p>
+                <p class="navTitle"><a href="../../index.html" class="siteTitle">The Collected Letters of Robert
+                        Southey</a><br />General Editors Lynda Pratt, Tim Fulford, Ian Packer</p>
+                <p class="homePlink"><a href="../../index.html"><img src="../../images/GretaHall3.png" alt="Greta Hall home button" class="homeButton" /></a></p>
                 <ul class="nav">
-                    <li class="nav">
-                        <span class="drop">Parts</span>
-                        <ul class="dropdown">
-                            <li>
-                                <a href="../../index.html">All</a>
-                            </li>
-                            <li>
-                                <a href="../Part_One/index.html">One (1791-1797)</a>
-                            </li>
-                            <li>
-                                <a href="../Part_Two/index.html">Two (1798-1803)</a>
-                            </li>
-                            <li>
-                                <a href="../Part_Three/index.html">Three (1804-1809)</a>
-                            </li>
-                            <li>
-                                <a href="../Part_Four/index.html">Four (1810-1815)</a>
-                            </li>
-                            <li>
-                                <a href="../Part_Five/index.html">Five (1816-1818)</a>
-                            </li>
-                            <li>
-                                <a href="../Part_Six/index.html">Six (1819-1821)</a>
-                            </li>
-                            <li>
-                                <a href="../Part_Seven/index.html">Seven (1822-1824)</a>
-                            </li>
-                            <li>
-                                <a href="../Part_Eight/index.html">Eight (1825-1827)</a>
-                            </li>
-                            <li>
-                                <a href="../Part_Nine/index.html">Nine (1828-1830)</a>
-                            </li>
-                            <li>
-                                <a href="../Part_Ten/index.html">Ten (1831-1833)</a>
-                            </li>
-                            <li>
-                                <a href="../Part_Eleven/index.html">Eleven (1834-1836)</a>
-                            </li>
-                            <li>
-                                <a href="../Part_Twelve/index.html">Twelve (1837-1839)</a>
-                            </li>
-                        </ul>
+                    <li class="nav"><a href="../../index.html">Home</a></li>
+                    <li class="nav"><span class="drop">Parts</span><ul class="dropdown">
+                            <li><a href="../../index.html">All</a></li>
+                            <li><a href="../Part_One/index.html">One (1791-1797)</a></li>
+                            <li><a href="../Part_Two/index.html">Two (1798-1803)</a></li>
+                            <li><a href="../Part_Three/index.html">Three (1804-1809)</a></li>
+                            <li><a href="../Part_Four/index.html">Four (1810-1815)</a></li>
+                            <li><a href="../Part_Five/index.html">Five (1816-1818)</a></li>
+                            <li><a href="../Part_Six/index.html">Six (1819-1821)</a></li>
+                            <li><a href="../Part_Seven/index.html">Seven (1822-1824)</a></li>
+                            <li><a href="../Part_Eight/index.html">Eight (1825-1827)</a></li>
+                            <li><a href="../Part_Nine/index.html">Nine (1828-1830)</a></li>
+                            <li><a href="../Part_Ten/index.html">Ten (1831-1833)</a></li>
+                            <li><a href="../Part_Eleven/index.html">Eleven (1834-1836)</a></li>
+                            <li><a href="../Part_Twelve/index.html">Twelve (1837-1839)</a></li>
+                    </ul>
                     </li>
-                    <li class="nav">
-                        <span class="drop">People</span>
-                        <ul class="dropdown">
-                            <li>
-                                <a href="people.html">All</a>
-                            </li>
-                            <li>
-                                <span class="here">Correspondents</span>
-                            </li>
-                            <li>
-                                <a href="mentioned.html">People mentioned</a>
-                            </li>
-                        </ul>
+                    <li class="nav"><span class="drop">People</span><ul class="dropdown">
+                            <li><a href="../paratext/people.html">All</a></li>
+                            <li><span class="here">Correspondents</span></li>
+                            <li><a href="../paratext/mentioned.html">People mentioned</a></li>
+                    </ul>
                     </li>
-                    <li class="nav">
-                        <a href="places.html">Places</a>
+                    <li class="nav"><span class="drop">More Info</span><ul class="dropdown">
+                            <li><a href="../paratext/places.html">Places</a></li>
+                            <li><a href="../paratext/chrono.html">Chronology</a></li>
+                            <li><a href="../paratext/introductions.html">Introductions</a></li>
+                            <li><a href="../paratext/appendices.html">Appendices</a></li>
+                            <li><a href="../paratext/networks.html">Networks</a></li>
+                    </ul>
                     </li>
-                    <li class="nav">
-                        <a href="chrono.html">Chronology</a>
-                    </li>
-                    <li class="nav">
-                        <span class="drop">Appendices</span>
-                        <ul class="dropdown">
-                            <li>
-                                <a href="appendices.html">All</a>
-                            </li>
-                            <li>
-                                <a href="appendix1.html">Appendix 1</a>
-                            </li>
-                            <li>
-                                <a href="appendix2.html">Appendix 2</a>
-                            </li>
-                            <li>
-                                <a href="appendix3.html">Appendix 3</a>
-                            </li>
-                            <li>
-                                <a href="appendix4.html">Appendix 4</a>
-                            </li>
-                        </ul>
-                    </li>
-                    <li class="nav">
-                        <a href="../search.html">Search</a>
-                    </li>
+                    <li class="nav"><a href="../search.html">Search</a></li>
                 </ul>
             </nav>
             <main>

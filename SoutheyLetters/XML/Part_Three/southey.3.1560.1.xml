@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+   <teiHeader>
+      <fileDesc>
+         <titleStmt>
+            <title type="main" level="a">1560.1 Robert Southey to Longman[Thomas] &amp; Co, [fragment], [c. 1808?]</title>
+            <title type="sub" level="m">The Collected Letters of Robert Southey, Part Three</title>
+            <author role="primary" from="1774" to="1843"><persName
+                  ana="http://viaf.org/viaf/61576896"
+                  ><forename>Robert</forename><surname>Southey</surname></persName></author>
+            <editor>Carol Bolton</editor>
+            <editor>Tim Fulford</editor>
+            <respStmt>
+               <resp>TEI Encoding</resp>
+               <name xml:id="AB">Averill Buchanan</name>
+            </respStmt>
+            <sponsor>Romantic Circles</sponsor>
+            <respStmt>
+               <resp>Director</resp>
+               <name>Thora Brylowe</name>
+            </respStmt>
+            <respStmt>
+               <resp>Technical Editor</resp>
+               <name xml:id="LM">Laura Mandell</name>
+            </respStmt>
+         </titleStmt>
+         <editionStmt>
+            <edition n="3">Part Three <date>2027-01-05</date></edition>
+         </editionStmt>
+         <publicationStmt>
+            <publisher>Romantic Circles, https://romantic-circles.org, University of Colorado and
+               Texas A&amp;M University</publisher>
+            <pubPlace>College Station, TX</pubPlace>
+            <idno type="edition">southey.3.1560.1</idno>
+            <availability>
+               <p>Originally added to Part Three and published by Romantic Circles <date
+                     when="2027-01-05">January 5, 2027</date>.</p>
+            </availability>
+         </publicationStmt>
+         <sourceDesc>
+            <p>MS: Bodleian Library, MS Douce, d. 78. AL; 2p. Not previously published.</p>
+            <p>These letters were edited by Carol Bolton and Tim Fulford</p>
+            <p>Every effort has been made to contact copyright holders for their permission to
+               reprint material in this edition. The editors would be grateful to hear from any
+               copyright holder who is not here acknowledged and undertake to rectify any omissions
+               or errors in future updates of this edition.</p>
+            <p>The editors thank the following for giving us access to manuscripts in their
+               collections: the Beinecke Rare Books and Manuscript Library, Yale University; Berg
+               Collection of English and American Literature, The New York Public Library, Astor,
+               Lenox and Tilden Foundations; the Bodleian Library Oxford University; the British
+               Library; Boston Public Library; the Syndics of Cambridge University Library; the
+               Syndics of the Fitzwilliam Museum Cambridge; Haverford College, Connecticut; the
+               Historical Society of Pennsylvania; the Hornby Library, Liverpool Libraries and
+               Information Services; the Houghton Library, Harvard University; the John Rylands
+               Library, Manchester; the Kenneth Spencer Research Library, University of Kansas;
+               Luton Museum (Bedfordshire County Council); Massachusetts Historical Society; McGill
+               University Library; the National Library of Scotland; the Newberry Library, Chicago;
+               the New York Public Library (Pforzheimer Collections); the Pierpont Morgan Library,
+               New York; the Public Record Offices of Bedford, Suffolk (Bury St Edmunds) and
+               Northumberland, the Master and Fellows of Trinity College, Cambridge; the Society of
+               Antiquaries of Newcastle upon Tyne; the Trustees of the William Salt Library,
+               Stafford, the Wisbech and Fenland Museum; the University of Virginia Library.</p>
+            <p>A research grant from the British Academy made much of the archival work possible, as
+               did support from the English Department of Nottingham Trent University.</p>
+         </sourceDesc>
+      </fileDesc>
+      <encodingDesc>
+         <editorialDecl>
+            <quotation>
+               <p>All quotation marks and apostrophes have been changed: " for “," for ”, ' for ‘,
+                  and ' for ’.</p>
+            </quotation>
+            <hyphenation eol="none">
+               <p>Any dashes occurring in line breaks have been removed.</p>
+               <p>Because of web browser variability, all hyphens have been typed on the U.S.
+                  keyboard.</p>
+               <p>Dashes have been rendered as a variable number of hyphens to give a more exact
+                  rendering of their length.</p>
+            </hyphenation>
+            <normalization method="markup">
+               <p>Southey's spelling has not been regularized.</p>
+               <p>Writing in other hands appearing on these manuscripts has been indicated as such,
+                  the content recorded in brackets.</p>
+            </normalization>
+            <normalization>
+               <p>&amp; has been used for the ampersand sign.</p>
+               <p>£ has been used for £, the pound sign</p>
+               <p>All other characters, those with accents, non-breaking spaces, etc., have been
+                  encoded in HTML entity decimals.</p>
+            </normalization>
+         </editorialDecl>
+         <classDecl>
+            <taxonomy targetDatcat="https://viaf.org/">
+               <bibl>VIAF</bibl>
+               <category xml:id="viaf_61576896">
+                  <catDesc>Southey, Robert, 1774-1843</catDesc>
+               </category>
+               <category xml:id="viaf_118520952">
+                  <catDesc>Pratt, Lynda, 1964-</catDesc>
+               </category>
+               <category xml:id="viaf_116328125">
+                  <catDesc>Packer, Ian, 1962-</catDesc>
+               </category>
+               <category xml:id="viaf_18359329">
+                  <catDesc>Fulford, Tim, 1962-</catDesc>
+               </category>
+               <category xml:id="viaf_42171645">
+                  <catDesc>Bolton, Carol</catDesc>
+               </category>
+               <category xml:id="viaf_250654121">
+                  <catDesc>Buchanan, Averill</catDesc>
+               </category>
+               <category xml:id="viaf_41749340">
+                  <catDesc>Mandell, Laura, 1958-</catDesc>
+               </category>
+            </taxonomy>
+            <taxonomy targetDatcat="https://www.wikidata.org/wiki/Wikidata:Main_Page">
+               <bibl>Wikidata</bibl>
+               <category xml:id="Q216838">
+                  <catDesc>Robert Southey</catDesc>
+               </category>
+               <category xml:id="Q5977111">
+                  <catDesc>Romantic literature</catDesc>
+               </category>
+               <category xml:id="Q1277575">
+                  <catDesc>correspondence</catDesc>
+               </category>
+            </taxonomy>
+            <taxonomy corresp="SoutheyLetters/XML/paratext/people.xml">
+               <bibl>Southey Letters: Biographies</bibl>
+            </taxonomy>
+            <taxonomy corresp="SoutheyLetters/XML/paratext/places.xml">
+               <bibl>Southey Letters: Places</bibl>
+            </taxonomy>
+         </classDecl>
+      </encodingDesc>
+      <profileDesc>
+         <textClass>
+            <catRef target="#Q216838" scheme="Wikidata"/>
+            <catRef target="#Q5977111" scheme="Wikidata"/>
+            <catRef target="#Q1277575" scheme="Wikidata"/>
+            <catRef target="#viaf_61576896" scheme="VIAF"/>
+            <catRef target="#viaf_118520952" scheme="VIAF"/>
+            <catRef target="#viaf_18359329" scheme="VIAF"/>
+            <catRef target="#viaf_42171645" scheme="VIAF"/>
+            <catRef target="#viaf_250654121" scheme="VIAF"/>
+            <catRef target="#viaf_41749340" scheme="VIAF"/>
+         </textClass>
+      </profileDesc>
+      <revisionDesc>
+         <change when="2027-01-01" who="#LM">
+            <label>Changed by</label><name/>
+            <list>
+               <item>Added the TEI header</item>
+               <item>Transformed to HTML</item>
+            </list>
+         </change>
+         <change when="2026-10-09" who="#AB">
+            <label>Changed by</label><name/>
+            <list>
+               <item>TEI-encoded the letter</item>
+            </list>
+         </change>
+      </revisionDesc>
+   </teiHeader>
+   <text>
+      <body>
+         <div n="1560.1" type="letter">
+            <head>1560.1 Robert Southey to <ref type="a" target="people.html#LongmanThomas">Longman [Thomas] &amp; Co</ref>, [fragment], <date
+                  when="1808-12-31">[c. 1808?]</date>
+               <note type="headnote" place="foot" resp="editors">Endorsement: Part of M<hi rend="sup">r</hi> Southey’s letter to Longman &amp; C<hi
+                     rend="sup">o</hi><lb/>MS: Bodleian Library, MS Douce, d. 78. AL; 2p.<lb/> Unpublished.<lb/> Note on MS: the letter survives as a
+                  fragment in the Douce papers. It is therefore likely that Longman, or someone connected to the firm, removed this section, which
+                  contains information for Douce, from the rest of the original letter and sent it to him.<lb/> Dating note: as Southey reviewed
+                  Douce’s book in the <title>Annual Review</title> (1809), this letter probably belongs to some time in 1808. We have placed it at the
+                  end of the year as it is impossible to date more accurately.</note></head>
+            <p>[MS missing] – There are two things which you will perhaps have the goodness to say for me to <del>him</del>
+               <ref type="m" target="people.html#DouceFrancis">M<hi rend="sup">r</hi> Douce</ref>, – they may <del>xx xxxx</del> &lt;possibly&gt; be
+               worth mentioning, tho it would be giving them too much importance <del>xxxx</del> to write to him expressly about them.</p>
+            <p rend="indent1">Tib<note n="1" place="foot" resp="editors">Douce’s, <title>Illustrations of Shakespeare, and of Ancient Manners</title>,
+                  2 vols (London, 1807), I, pp. 318–319, elucidating <title>All’s Well that End’s Well</title>, Act II, scene ii, line 23. Douce’s
+                  book was published by Longmans, and Southey reviewed it in <title>Annual Review</title> for 1808, 7 (1809), 554–562.</note>
+               certainly <hi rend="ital">is</hi> the common way in which Isabel is abbreviated in Northumberland, – as I happen to have heard. – He
+               has a note about the <hi rend="ital">Pittie</hi>-Ward.<note n="2" place="foot" resp="editors">Douce’s, <title>Illustrations of
+                     Shakespeare, and of Ancient Manners</title>, 2 vols (London, 1807), I, pp. 71–72, commenting on <title>The Merry Wives of
+                     Windsor</title>, Act III, scene I, line 5.</note>
+               <ref type="m" target="people.html#ReesThomas">M<hi rend="sup">r</hi> Rees</ref> can tell him there is a Pithay<note n="3" place="foot"
+                  resp="editors">A narrow street, leading off Wine Street, Bristol. Its name derives from the Norman French ‘puit hai’, literally ‘well enclosure’.</note> (as it is now spelt) at Bristol, which is the most curious street there. Whether they spell the word so because the
+               Hay Market is held <del>at</del> &lt;near&gt; the bottom I cannot tell. But has there ever been in England a charitable institution
+               resembling the <hi rend="ital">Miserecordia</hi> of Spain &amp; Portugal?<note n="4" place="foot" resp="editors">Private charitable and
+                  religious corporations that distributed poor relief in medieval Europe.</note> very probably there
+               has in the days of catholicism, &amp; if so this would explain the Pithe.<note n="5" place="foot" resp="editors">Probably a reference
+                  to ‘pite’, the Old French term for ‘pity’.</note> Finding places of
+               that name both <del>at</del> in London &amp; Bristol I suspect this to be the case. &lt;I doubt if this is to the point&gt;<note n="6"
+                  place="foot" resp="editors">&lt;I doubt ... point&gt;: inserted in another hand.</note> [remainder of MS missing]</p>
+         </div>
+      </body>
+   </text>
+</TEI>

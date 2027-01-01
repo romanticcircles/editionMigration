@@ -6,7 +6,7 @@
     <xsl:output method="xhtml" encoding="UTF-8" omit-xml-declaration="yes" indent="yes"/>
     <xsl:strip-space elements="*"/>
     
-    <!--run this xslt on each letterlist for each part -->
+    <!--run this xslt on each part's southey.letterlist -->
 
     <xsl:variable name="docId"
         select="tei:TEI/tei:teiHeader/tei:fileDesc/tei:publicationStmt/tei:idno"/>
@@ -16,11 +16,18 @@
     </xsl:template>
 
     <xsl:template match="tei:TEI">
+        <xsl:variable name="partFolderName">
+            <xsl:value-of
+                select="concat('Part_', normalize-space(substring-before(substring-after(tei:teiHeader/tei:fileDesc/tei:editionStmt/tei:edition, 'Part'), tei:teiHeader/tei:fileDesc/tei:editionStmt/tei:edition/tei:date)))"
+            />
+        </xsl:variable>
+        <xsl:result-document href="../../HTML/{$partFolderName}/index.html">
         <xsl:text disable-output-escaping="yes">&lt;!DOCTYPE html&gt;</xsl:text>
         <html xml:lang="en" lang="en" id="{$docId}"
             prefix="og: http://ogp.me/ns# dcterms: http://purl.org/dc/terms/ dc: http://purl.org/dc/elements/1.1/ cha: https://cha.artsci.tamu.edu/#ns">
             <xsl:apply-templates/>
         </html>
+        </xsl:result-document>
     </xsl:template>
 
     <xsl:template match="tei:teiHeader">
@@ -35,28 +42,26 @@
             />
         </xsl:variable>
         <xsl:variable name="itemDate">
-            <xsl:value-of select="ancestor-or-self::tei:TEI/tei:text/tei:body/tei:div/tei:p[1]"/>
-        </xsl:variable>
-        <xsl:variable name="editorLastFirst">
-            <xsl:value-of select="concat(normalize-space(substring-after(tei:fileDesc/tei:titleStmt/tei:editor, ' ')), ', ', normalize-space(substring-before(tei:fileDesc/tei:titleStmt/tei:editor, ' ')))"/>
+            <xsl:value-of select="concat(ancestor-or-self::tei:TEI/tei:text/tei:body/tei:div/tei:p[1], '/', ancestor-or-self::tei:TEI/tei:text/tei:body/tei:div/tei:p[last()])"/>
         </xsl:variable>
         <head>
             <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
             <title>
                 <xsl:value-of select="$metaTitle"/>
             </title>
+            <meta name="viewport" content="width=device-width, initial-scale=1"/>
             <meta name="cha.corpus" content="Romantic Circles"/>
             <meta name="cha:id" content="{$docId}"/>
             <meta name="viewport" content="width=device-width, initial-scale=1"/>
             <meta name="author" content="Robert Southey"/>
-            <meta name="DC.creator" content="Robert Southey"/>
+            <meta name="dc.creator" content="Robert Southey"/>
             <xsl:for-each select="tei:fileDesc/tei:titleStmt/tei:editor">
                 <meta name="author" content="{.}"/>
                 <meta name="DC.creator" content="{.}"/>
             </xsl:for-each>
-            <meta name="DC.title" content="{$metaTitle}"/>
-            <meta name="DCTERMS.type" content="Text"/>
-            <meta name="DCTERMS.format" content="text/html"/>
+            <meta name="dc.title" content="{$metaTitle}"/>
+            <meta name="dcterms.type" content="Collection"/>
+            <meta name="dcterms.format" content="text/html"/>
             <meta property="og:title" content="{$metaTitle}"/>
             <meta property="og:type" content="website"/>
             <meta property="og:url"
@@ -66,33 +71,46 @@
             <meta property="og:description" content="Letters written by Robert Southey (1774-1843)"/>
             <meta property="og:site_name" content="The Collected Letters of Roberty Southey"/>
             <xsl:for-each select="tei:fileDesc/tei:titleStmt/tei:editor">
-            <meta name="DCTERMS.contributor" content="{.}"/>
+            <meta name="dcterms.contributor" content="{.}"/>
             </xsl:for-each>
-            <meta name="DCTERMS.contributor">
+            <meta name="dcterms.contributor">
                 <xsl:attribute name="content">
                     <xsl:value-of select="tei:fileDesc/tei:titleStmt/tei:respStmt/tei:resp[. = 'TEI Encoding']/following-sibling::tei:name"/>
                 </xsl:attribute>
             </meta>
-            <meta name="DCTERMS.contributor">
+            <meta name="dcterms.contributor">
                 <xsl:attribute name="content">
                     <xsl:value-of select="tei:fileDesc/tei:titleStmt/tei:respStmt/tei:resp[. = 'Technical Editor']/following-sibling::tei:name"/>
                 </xsl:attribute>
             </meta>
-            <meta name="DCTERMS:date" content="{$itemDate}"/>
-            <meta name="DCTERMS.available" content="2027-01"/>
+            <meta name="dcterms:date" content="{$itemDate}"/>
+            <meta name="dcterms.available" content="2027-01"/>
             <!-- Change the available date for future runs:
 					<xsl:attribute name="content">
 					<xsl:value-of select="tei:fileDesc/tei:editionStmt/tei:edition/tei:date"/>
 				</xsl:attribute>
 			</meta> -->
-            <meta name="DCTERMS.publisher" content="Romantic Circles"/>
-            <meta name="DCTERMS.source" content="https://cha.artsci.tamu.edu/SoutheyLetters"/>
-            <meta name="DCTERMS.identifier" content="https://cha.artsci.tamu.edu/SoutheyLetters/HTML/Part_{$ptNbr}/index.html" />
+            <meta name="dcterms.publisher" content="Romantic Circles"/>
+            <meta name="dcterms.source" content="https://cha.artsci.tamu.edu/SoutheyLetters"/>
+            <meta name="dcterms.identifier" content="https://cha.artsci.tamu.edu/SoutheyLetters/HTML/Part_{$ptNbr}/index.html" />
             <meta name="citation_title" content="{$metaTitle}" />
+            <meta name="citation_date">
+                <xsl:attribute name="content">
+                    <xsl:value-of select="ancestor-or-self::tei:TEI/tei:text/tei:body/tei:div/tei:p[1]"/>
+                </xsl:attribute>
+            </meta>
             <meta name="citation_author" content="Southey, Robert" />
             <xsl:for-each select="tei:fileDesc/tei:titleStmt/tei:editor">
-                <meta name="citation_author" content="{$editorLastFirst}" />
+                <meta name="citation_editor">
+                    <xsl:attribute name="content">
+                        <xsl:value-of select="concat(substring-after(., ' '), ', ', substring-before(., ' '))"/>
+                    </xsl:attribute>
+                </meta>
             </xsl:for-each>
+            <meta name="citation_publisher" content="Romantic Circles" />
+            <meta name="Section" class="staticSearch_desc" content="Editions" data-rc-search="true" data-southey-search="false" />
+            <meta name="Edition" class="staticSearch_desc" content="The Collected Letters of Robert Southey" data-rc-search="true" data-southey-search="false" />
+            <meta name="Kind of Document" class="staticSearch_Desc" content="index" data-rc-search="true" data-southey-search="false" />
             <link rel="stylesheet" href="../../css/southey.css"/>
             <link rel="icon" type="image/svg" href="../../images/favicon.ico"/>
             <link rel="preconnect" href="https://fonts.googleapis.com"/>

@@ -13,6 +13,7 @@
 	05-new, combining LL, LM, and SN, as of 8/24/22
 	06-revised for P4H Fall 2022, as of 11/18/22
 	07-revised for Southey 07/2026
+	08-updated HTML metadata tags 12/2026
 	-->
 
 	<!-- =======================================================
@@ -97,6 +98,12 @@
 			</xsl:choose>
 			</xsl:for-each>
 		</xsl:variable>
+		<xsl:variable name="techResp">
+			<xsl:value-of select="tei:fileDesc/tei:titleStmt/tei:respStmt/tei:resp[. = 'Technical Editor']/following-sibling::tei:name"/>
+		</xsl:variable>
+		<xsl:variable name="teiResp">
+			<xsl:value-of select="tei:fileDesc/tei:titleStmt/tei:respStmt/tei:resp[. = 'TEI Encoding']/following-sibling::tei:name"/>
+		</xsl:variable>
 		<xsl:variable name="letDate">
 			<xsl:choose>
 				<xsl:when test="//tei:div[@type = 'letter']">
@@ -145,7 +152,7 @@
 		</xsl:variable>
 		<xsl:variable name="headTitle">
 			<xsl:value-of
-				select="normalize-space(concat(tei:fileDesc/tei:titleStmt/tei:title[@level = 'a'], ' ', tei:fileDesc/tei:titleStmt/tei:title[@level = 'm']))"
+				select="concat(normalize-space(tei:fileDesc/tei:titleStmt/tei:title[@level = 'a']), ', ', normalize-space(tei:fileDesc/tei:titleStmt/tei:title[@level = 'm']))"
 			/>
 		</xsl:variable>
 		<xsl:variable name="correspIDs"
@@ -162,13 +169,13 @@
 			<meta name="viewport" content="width=device-width, initial-scale=1" />
 			<meta name="cha.corpus" content="Romantic Circles" />
 			<meta name="author" content="{$author}" />
-			<meta name="DC.creator" content="{$author}" />
-			<meta name="DC.title" content="{$headTitle}" />
-			<meta name="DCTERMS.publisher" content="Romantic Circles" />
-			<meta name="DCTERMS.source" content="https://cha.artsci.tamu.edu/SoutheyLetters" />
-			<meta name="DCTERMS.type" content="Text" />
-			<meta name="DCTERMS.format" content="text/html" />
-			<meta name="DCTERMS.identifier"
+			<meta name="dc.creator" content="{$author}" />
+			<meta name="dc.title" content="{$headTitle}" />
+			<meta name="dcterms.publisher" content="Romantic Circles" />
+			<meta name="dcterms.source" content="https://cha.artsci.tamu.edu/SoutheyLetters" />
+			<meta name="dcterms.type" content="Text" />
+			<meta name="dcterms.format" content="text/html" />
+			<meta name="dcterms.identifier"
 				content="https://cha.artsci.tamu.edu/SoutheyLetters/HTML/{$ptPath}/{$docID}.html" />
 			<meta property="og:title" content="{$headTitle}" />
 			<meta property="og:type" content="website" />
@@ -180,37 +187,37 @@
 			<meta property="og:site_name" content="The Collected Letters of Roberty Southey" />
 			<meta name="cha.id" content="{$docID}" />
 			<xsl:for-each select="tei:fileDesc/tei:titleStmt/tei:editor">
-				<meta name="DCTERMS.contributor" content="{.}"/>
+				<meta name="dcterms.contributor" content="{.}"/>
 			</xsl:for-each>
-			<meta name="DCTERMS.contributor">
-				<xsl:attribute name="content">
-					<xsl:value-of select="tei:fileDesc/tei:titleStmt/tei:respStmt/tei:resp[. = 'TEI Encoding']/following-sibling::tei:name"/>
-				</xsl:attribute>
-			</meta>
-			<meta name="DCTERMS.contributor">
-				<xsl:attribute name="content">
-					<xsl:value-of select="tei:fileDesc/tei:titleStmt/tei:respStmt/tei:resp[. = 'Technical Editor']/following-sibling::tei:name"/>
-				</xsl:attribute>
-			</meta>
-			<meta name="DCTERMS.date" content="{$letDate}" />
-			<meta name="DCTERMS.available" content="2027-01" />
+			<meta name="dcterms.contributor" content="{$techResp}" />
+			<meta name="dcterms.contributor" content="{$teiResp}" />
+			<meta name="dcterms.date" content="{$letDate}" />
+			<meta name="dcterms.available" content="2027-01" />
 				<!-- Change the available date for future runs:
 					<xsl:attribute name="content">
 					<xsl:value-of select="tei:fileDesc/tei:editionStmt/tei:edition/tei:date"/>
 				</xsl:attribute>
 			</meta> -->
 			<meta name="citation_title" content="{$headTitle}" />
+			<meta name="citation_date" content="{$letDate}" />
 			<meta name="citation_author" content="{$authorLastFirst}" />
-			<meta name="citation_publication_date" content="{$letDate}" />
+			<xsl:for-each select="tei:fileDesc/tei:titleStmt/tei:editor">
+				<meta name="citation_editor">
+					<xsl:attribute name="content">
+						<xsl:value-of select="concat(substring-after(., ' '), ', ', substring-before(., ' '))"/>
+					</xsl:attribute>
+				</meta>
+			</xsl:for-each>
+			<meta name="citation_publisher" content="Romantic Circles" />
 			<meta name="Section" class="staticSearch_desc" content="Editions" data-rc-search="true" data-southey-search="false" />
 			<meta name="Edition" class="staticSearch_desc" content="The Collected Letters of Robert Southey" data-rc-search="true" data-southey-search="false" />
 			<meta name="Kind of Document" class="staticSearch_Desc" data-rc-search="true" data-southey-search="false">
 				<xsl:attribute name="content">
-					<xsl:value-of select="ancestor-or-self::tei:TEI/tei:text/tei:body/tei:div[1]/@type"/>
+					<xsl:value-of select="ancestor-or-self::tei:TEI/tei:text/tei:body/tei:div[1]/@type" />
 				</xsl:attribute>
 			</meta>
-			<meta name="docTitle" class="staticSearch_docTitle" content="{$headTitle}" data-rc-search="true"/>	
-			<meta name="docAuthor" class="staticSearch_docAuthor" content="{$author}" data-rc-search="true"/>
+			<meta name="docTitle" class="staticSearch_docTitle" content="{$headTitle}" data-rc-search="true" />	
+			<meta name="docAuthor" class="staticSearch_docAuthor" content="{$author}" data-rc-search="true" />
 			<meta name="Date Created" class="staticSearch_date" data-rc-search="true">
 				<xsl:attribute name="content" select="$letDate" />
 			</meta>
@@ -237,7 +244,7 @@
 			<xsl:for-each select="$placeIDs">
 				<xsl:variable name="currentID" select="."/>
 				<xsl:for-each select="document('place_names.xml')">
-					<meta name="Places" class="staticSearch_feat" data-rc-search="true">
+					<meta name="Places" class="staticSearch_feat" data-rc-search="false">
 						<xsl:attribute name="content">
 							<xsl:value-of select="key('placeLookup', $currentID)"/>
 						</xsl:attribute>

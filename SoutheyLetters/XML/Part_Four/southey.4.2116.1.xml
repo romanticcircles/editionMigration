@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+   <teiHeader>
+      <fileDesc>
+         <titleStmt>
+            <title type="main" level="a">2116.1. Robert Southey to Thomas Southey [fragment], [c. 19
+               June 1812]</title>
+            <title type="sub" level="m">The Collected Letters of Robert Southey, Part Four</title>
+            <author role="primary" from="1774" to="1843"><persName
+                  ana="http://viaf.org/viaf/61576896"
+                     ><forename>Robert</forename><surname>Southey</surname></persName></author>
+            <editor>Ian Packer</editor>
+            <editor>Lynda Pratt</editor>
+            <respStmt>
+               <resp>TEI Encoding</resp>
+               <name>Averill Buchanan</name>
+            </respStmt>
+            <sponsor>Romantic Circles</sponsor>
+            <respStmt>
+               <resp>Director</resp>
+               <name>Thora Brylowe</name>
+            </respStmt>
+            <respStmt>
+               <resp>Technical Editor</resp>
+               <name>Laura Mandell</name>
+            </respStmt>
+         </titleStmt>
+         <editionStmt>
+            <edition n="4">Part Four <date>2026-09-15</date></edition>
+         </editionStmt>
+         <publicationStmt>
+            <publisher>Romantic Circles, https://romantic-circles.org, University of Colorado and
+               Texas A&amp;M University</publisher>
+            <pubPlace>College Station, TX</pubPlace>
+            <idno type="edition">southey.4.2116.1</idno>
+            <availability>
+               <p>Originally added to Part 4 and published by Romantic Circles <date
+                     when="2027-01-01">January 1, 2027</date>.</p>
+            </availability>
+         </publicationStmt>
+         <sourceDesc>
+            <p>MS: Special Collections and Archives, University of Waterloo, Ontario,
+               SCA79–GA49–F3358, tipped into a copy of Southey’s _The Lay of the Laureate_ (1816).
+               ALS; 2p. Not previously published.</p>
+            <p>These letters were edited by Ian Packer and Lynda Pratt</p>
+            <p>Every effort has been made to contact copyright holders for their permission to
+               reprint material in this edition. The editors would be grateful to hear from any
+               copyright holder who is not here acknowledged and undertake to rectify any omissions
+               or errors in future updates of this edition.</p>
+            <p>The editors thank the following for giving us access to manuscripts in their
+               collections: the Beinecke Rare Books and Manuscript Library, Yale University; Berg
+               Collection of English and American Literature, The New York Public Library, Astor,
+               Lenox and Tilden Foundations; the Bodleian Library Oxford University; the British
+               Library; Boston Public Library; the Syndics of Cambridge University Library; the
+               Syndics of the Fitzwilliam Museum Cambridge; Haverford College, Connecticut; the
+               Historical Society of Pennsylvania; the Hornby Library, Liverpool Libraries and
+               Information Services; the Houghton Library, Harvard University; the John Rylands
+               Library, Manchester; the Kenneth Spencer Research Library, University of Kansas;
+               Luton Museum (Bedfordshire County Council); Massachusetts Historical Society; McGill
+               University Library; the National Library of Scotland; the Newberry Library, Chicago;
+               the New York Public Library (Pforzheimer Collections); the Pierpont Morgan Library,
+               New York; the Public Record Offices of Bedford, Suffolk (Bury St Edmunds) and
+               Northumberland, the Master and Fellows of Trinity College, Cambridge; the Society of
+               Antiquaries of Newcastle upon Tyne; the Trustees of the William Salt Library,
+               Stafford, the Wisbech and Fenland Museum; the University of Virginia Library.</p>
+            <p>A research grant from the British Academy made much of the archival work possible, as
+               did support from the English Department of Nottingham Trent University.</p>
+         </sourceDesc>
+      </fileDesc>
+      <encodingDesc>
+         <editorialDecl>
+            <quotation>
+               <p>All quotation marks and apostrophes have been changed: " for “," for ”, ' for ‘,
+                  and ' for ’.</p>
+            </quotation>
+            <hyphenation eol="none">
+               <p>Any dashes occurring in line breaks have been removed.</p>
+               <p>Because of web browser variability, all hyphens have been typed on the U.S.
+                  keyboard.</p>
+               <p>Dashes have been rendered as a variable number of hyphens to give a more exact
+                  rendering of their length.</p>
+            </hyphenation>
+            <normalization method="markup">
+               <p>Southey's spelling has not been regularized.</p>
+               <p>Writing in other hands appearing on these manuscripts has been indicated as such,
+                  the content recorded in brackets.</p>
+            </normalization>
+            <normalization>
+               <p>&amp; has been used for the ampersand sign.</p>
+               <p>£ has been used for £, the pound sign</p>
+               <p>All other characters, those with accents, non-breaking spaces, etc., have been
+                  encoded in HTML entity decimals.</p>
+            </normalization>
+         </editorialDecl>
+         <tagsDecl>
+            <rendition xml:id="tbl1729" scheme="css">width: 740px; border: none;</rendition>
+            <rendition xml:id="cell1" scheme="css">width: 40px;</rendition>
+            <rendition xml:id="cell2" scheme="css">width: 700px;</rendition>
+         </tagsDecl>
+         <classDecl>
+            <taxonomy targetDatcat="https://viaf.org/">
+               <bibl>VIAF</bibl>
+               <category xml:id="viaf_61576896">
+                  <catDesc>Southey, Robert, 1774-1843</catDesc>
+               </category>
+               <category xml:id="viaf_118520952">
+                  <catDesc>Pratt, Lynda, 1964-</catDesc>
+               </category>
+               <category xml:id="viaf_116328125">
+                  <catDesc>Packer, Ian, 1962-</catDesc>
+               </category>
+               <category xml:id="viaf_18359329">
+                  <catDesc>Fulford, Tim, 1962-</catDesc>
+               </category>
+               <category xml:id="viaf_42171645">
+                  <catDesc>Bolton, Carol</catDesc>
+               </category>
+               <category xml:id="viaf_250654121">
+                  <catDesc>Buchanan, Averill</catDesc>
+               </category>
+               <category xml:id="viaf_41749340">
+                  <catDesc>Mandell, Laura, 1958-</catDesc>
+               </category>
+            </taxonomy>
+            <taxonomy targetDatcat="https://www.wikidata.org/wiki/Wikidata:Main_Page">
+               <bibl>Wikidata</bibl>
+               <category xml:id="Q216838">
+                  <catDesc>Robert Southey</catDesc>
+               </category>
+               <category xml:id="Q5977111">
+                  <catDesc>Romantic literature</catDesc>
+               </category>
+               <category xml:id="Q1277575">
+                  <catDesc>correspondence</catDesc>
+               </category>
+            </taxonomy>
+            <taxonomy corresp="SoutheyLetters/XML/paratext/people.xml">
+               <bibl>Southey Letters: Biographies</bibl>
+            </taxonomy>
+            <taxonomy corresp="SoutheyLetters/XML/paratext/places.xml">
+               <bibl>Southey Letters: Places</bibl>
+            </taxonomy>
+         </classDecl>
+      </encodingDesc>
+      <profileDesc>
+         <textClass>
+            <catRef target="#Q216838" scheme="Wikidata"/>
+            <catRef target="#Q5977111" scheme="Wikidata"/>
+            <catRef target="#Q1277575" scheme="Wikidata"/>
+            <catRef target="#viaf_61576896" scheme="VIAF"/>
+            <catRef target="#viaf_118520952" scheme="VIAF"/>
+            <catRef target="#viaf_116328125" scheme="VIAF"/>
+            <catRef target="#viaf_250654121" scheme="VIAF"/>
+            <catRef target="#viaf_41749340" scheme="VIAF"/>
+         </textClass>
+      </profileDesc>
+      <revisionDesc>
+         <change when="2027-01-01" who="#LM">
+            <label>Changed by</label><name/>
+            <list>
+               <item>Added the TEI header</item>
+               <item>Transformed to HTML</item>
+            </list>
+         </change>
+         <change when="2026-10-09" who="#AB">
+            <label>Changed by</label><name/>
+            <list>
+               <item>TEI-encoded the letter</item>
+            </list>
+         </change>
+      </revisionDesc>
+   </teiHeader>
+   <text>
+      <body>
+         <div n="2116.1" type="letter">
+            <head>2116.1. Robert Southey to <ref type="a" target="people.html#SoutheyTom">Thomas
+                  Southey</ref> [fragment], <date when="1812-06-19">[c. 19 June 1812]</date>
+               <note type="headnote" place="foot" resp="editors">Address: To/ Cap<hi rend="sup"
+                     >t</hi>/ Southey – R. N./ St Helens,/ Auckland<lb/> Stamped: KESWICK/
+                  298<lb/>MS: Special Collections and Archives, University of Waterloo, Ontario,
+                  SCA79–GA49–F3358, tipped into a copy of Southey’s <title>The Lay of the
+                     Laureate</title> (1816). ALS; 2p.<lb/> Unpublished.<lb/> Dating note: this
+                  letter must have been written after Tom Southey was promoted to Captain on 1
+                  August 1811. It was also probably written while Tom Southey only had one daughter.
+                  As his second daughter, Mary Southey, was born on 12 November 1812, the letter’s
+                  date range is likely to be August 1811–November 1812. It may be connected to
+                  Southey’s letter to Tom Southey, 17–[19] June 1812, <title>Collected Letters of
+                     Robert Southey</title>. Part Four, Letter 2116, which also discusses nursery
+                  rhymes sung to Tom and Robert Southey’s children. We have, therefore, placed this
+                  letter immediately after that of 17–[19] June 1812.</note></head>
+            <p rend="indent1">Love to <ref type="m" target="people.html#SoutheySarah">Sarah</ref>, –
+               here is my last poem <del>for</del> &lt;which you may sing to&gt; my niece<note n="1"
+                  place="foot" resp="editors">As Southey refers to Tom Southey having only female
+                  child, this is probably his eldest daughter, Margaret Southey (b. 1811).</note>
+               when she returns –</p>
+
+            <lg>
+               <l rend="indent1">What are little girls made of? –</l>
+               <l rend="indent1">What are little girls made of? –</l>
+               <l rend="indent1">Bell–metal mouths &amp; brazen lungs,</l>
+               <l rend="indent1">Goose’s brains, &amp; Parrots’ tongues, –</l>
+               <l rend="indent1">And that’s what girls are made of. –</l>
+            </lg>
+
+            <p>A great improvement upon the original song of “Rags &amp; gags &amp; pudding
+                  bags,”<note n="2" place="foot" resp="editors">The second line of a traditional
+                  nursery rhyme: ‘What are little boys made of?/ Rags and gags and pudding bags,/
+                  And that’s what little boys are made of.’</note> – &amp; moreover the <hi
+                  rend="ital">true receipt</hi>.</p>
+            <closer><salute rend="indent2">God bless you</salute>
+               <signed rend="indent3"><hi rend="ital">RS</hi></signed></closer>
+         </div>
+      </body>
+   </text>
+</TEI>
