@@ -21,7 +21,10 @@
         </xsl:for-each>
         </xsl:result-document>
         <xsl:for-each select="person">
-            <xsl:result-document href="../HTML/personsCSV/{name/@id}.csv">
+            <xsl:variable name="fileName">
+                <xsl:value-of select="name/@id"/>
+            </xsl:variable>
+            <xsl:result-document href="../HTML/personsCSV/{$fileName}.csv">
                 <xsl:value-of select="concat('&quot;', name, '&quot;')"/>
         <xsl:text>&#13;&#13;Mentioned In, URL&#13;</xsl:text>
             <xsl:apply-templates select="letter"/>
