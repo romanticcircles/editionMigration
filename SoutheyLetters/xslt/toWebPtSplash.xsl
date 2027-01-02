@@ -14,6 +14,12 @@
     <xsl:template match="/">
         <xsl:apply-templates/>
     </xsl:template>
+    
+    <xsl:template match="list">
+        <xsl:for-each select="item">
+            <xsl:apply-templates select="document(@code)/tei:TEI"/>
+        </xsl:for-each>
+    </xsl:template>
 
     <xsl:template match="tei:TEI">
         <xsl:variable name="partFolderName">
@@ -21,7 +27,7 @@
                 select="concat('Part_', normalize-space(substring-before(substring-after(tei:teiHeader/tei:fileDesc/tei:editionStmt/tei:edition, 'Part'), tei:teiHeader/tei:fileDesc/tei:editionStmt/tei:edition/tei:date)))"
             />
         </xsl:variable>
-        <xsl:result-document href="../../HTML/{$partFolderName}/index.html">
+        <xsl:result-document href="../HTML/{$partFolderName}/index.html">
         <xsl:text disable-output-escaping="yes">&lt;!DOCTYPE html&gt;</xsl:text>
         <html xml:lang="en" lang="en" id="{$docId}"
             prefix="og: http://ogp.me/ns# dcterms: http://purl.org/dc/terms/ dc: http://purl.org/dc/elements/1.1/ cha: https://cha.artsci.tamu.edu/#ns">
@@ -283,6 +289,7 @@
                     </ul>
                     </li>
                     <li class="nav"><span class="drop">More Info</span><ul class="dropdown">
+                            <li><a href="../paratext/about.html">About</a></li>
                             <li><a href="../paratext/places.html">Places</a></li>
                             <li><a href="../paratext/chrono.html">Chronology</a></li>
                             <li><a href="../paratext/introductions.html">Introductions</a></li>
